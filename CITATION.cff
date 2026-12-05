@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Laminar, please cite it as below."
+title: "Laminar"
+type: software
+authors:
+  - family-names: "Heidari"
+    given-names: "Elyas"
+    affiliation: "German Cancer Research Center (DKFZ)"
+repository-code: "https://github.com/gerstung-lab/laminar"
+url: "https://elihei2.github.io/laminar/docs"
+repository-artifact: "https://pypi.org/project/laminar-bio/"
+license: Apache-2.0
+version: 1.0.0
+date-released: "2026-12-05"
+keywords:
+  - spatial transcriptomics
+  - tissue embedding
+  - self-supervised learning

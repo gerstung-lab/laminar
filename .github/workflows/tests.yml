@@ -1,0 +1,63 @@
+name: tests
+# Lint and unit tests on every push to main and every pull request. The tests use a tiny model with random weights
+# built in tests/conftest.py, so no download is needed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pre-commit
+      # The hooks of .pre-commit-config.yaml are the lint of this repository: ruff check . and the file hygiene.
+      - run: pre-commit run --all-files --show-diff-on-failure
+  test:
+    needs: lint
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install with CPU torch
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+          fi
+          pip install -e ".[dev]"
+      - run: pytest
+  package:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - name: Install the wheel in a clean environment
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/wheel-env/bin/pip install dist/*.whl
+          /tmp/wheel-env/bin/laminar --version
+          /tmp/wheel-env/bin/laminar embed --help
+          /tmp/wheel-env/bin/python -c "import laminar; print(laminar.__version__)"

@@ -1,0 +1,51 @@
+name: release
+# On a GitHub release: build, check, and publish to PyPI by trusted publishing (no token is stored).
+# One-time setup on pypi.org: add a trusted publisher for the project laminar-bio with the owner gerstung-lab,
+# the repository laminar, the workflow release.yml and the environment pypi.
+on:
+  release:
+    types: [published]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: The tag, the package version and the module version agree
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "v${version}" = "${GITHUB_REF_NAME}"
+          grep -q "^__version__ = \"${version}\"" src/laminar/__init__.py
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - name: Only the files of this version were built
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+          version = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          found = sorted(p.name for p in pathlib.Path("dist").iterdir())
+          expected = sorted([f"laminar_bio-{version}-py3-none-any.whl", f"laminar_bio-{version}.tar.gz"])
+          assert found == expected, f"dist holds {found}, expected {expected}"
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/laminar-bio/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@v1.14.3

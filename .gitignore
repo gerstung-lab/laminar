@@ -1,0 +1,15 @@
+build/
+.coverage
+dist/
+docs/api/generated/
+docs/_build/
+.DS_Store
+*.egg-info/
+htmlcov/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+uv.toml
+.venv/
+docs/tutorials/*.npy

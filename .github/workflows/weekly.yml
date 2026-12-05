@@ -1,0 +1,21 @@
+name: weekly
+# Once a week: install the latest release from PyPI, download the real weights, embed the example window and compare
+# the result with a small committed golden array (tests/golden/weekly_pancreas_tiny.npz).
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+jobs:
+  released-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install --upgrade --pre laminar-bio
+      - run: python -c "import laminar; print(laminar.__version__)"
+      - name: Embed the example window and compare with the golden array
+        run: python .github/scripts/weekly_golden.py compare
