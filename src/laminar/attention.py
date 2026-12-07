@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Attention blocks of the hierarchy and the transcript readout (Section 2.2, Appendix C.4): pre-norm Transformer
 blocks with query-key normalization and 2-D rotary positions.

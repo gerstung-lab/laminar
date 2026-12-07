@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Command line ``laminar embed`` for whole-section inference (Appendix C.10; the command itself is not in the
 paper)."""

@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The local encoder (Section 2.2, Appendix C.3, eqs. 15 to 18): x_i = M g_i, L_loc pre-norm residual GATv2 layers on
 the molecular graph, and u_i = [W_h h_i || W_x x_i]. No positional input enters; geometry reaches the local encoder

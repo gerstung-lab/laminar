@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The readout of a region (Section 2.1): from the regional state S(A) = sum of z_i over A and the transcript count
 n(A), the regional embedding Phi(A) = S(A) / ||S(A)|| and the directional coherence R(A) = ||S(A)|| / n(A).

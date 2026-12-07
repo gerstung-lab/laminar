@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Configuration of the encoder and of whole-section inference (Section 2.2 and Appendix C.10 of the paper).
 

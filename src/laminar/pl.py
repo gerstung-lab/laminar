@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Plots of a tissue embedding field (matplotlib only): the section colored by its regional embeddings, a UMAP of
 queried units, and the same units on the sphere. A query unit is a cell, a niche, a region or a bin.

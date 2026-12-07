@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The molecular graph of the local encoder (Section 2.2, Appendix C.3): each transcript receives messages from at
 most k neighbors drawn uniformly at random within radius r0.

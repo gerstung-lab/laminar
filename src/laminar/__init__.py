@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Laminar: tissue embedding fields for imaging-based spatial transcriptomics, with one embedding per transcript.
 

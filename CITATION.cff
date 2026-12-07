@@ -6,6 +6,13 @@ authors:
   - family-names: "Heidari"
     given-names: "Elyas"
     affiliation: "German Cancer Research Center (DKFZ)"
+contact:
+  - family-names: "Heidari"
+    given-names: "Elyas"
+  - family-names: "Stegle"
+    given-names: "Oliver"
+  - family-names: "Gerstung"
+    given-names: "Moritz"
 repository-code: "https://github.com/gerstung-lab/laminar"
 url: "https://elihei2.github.io/laminar/docs"
 repository-artifact: "https://pypi.org/project/laminar-bio/"

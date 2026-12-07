@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The gene vocabulary of a model (Section 2.2, eq. 15: the rows of M_gene): one row per gene symbol
 (HGNC-approved symbols plus panel extras), with alias and previous symbols resolved to their approved symbol.

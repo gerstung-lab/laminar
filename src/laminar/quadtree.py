@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The quadtree over one window (Appendix C.1, eqs. 10 and 11; Appendix C.5): Morton tile codes, the tile pyramid and
 its neighbor tables.

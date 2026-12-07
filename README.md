@@ -152,10 +152,20 @@ If you use Laminar, please cite the software as given in `CITATION.cff`.
 
 ## License
 
-Copyright 2026 Elyas Heidari. The code is released under the Apache License 2.0 (see `LICENSE` and `NOTICE`).
+<!-- licence:start -->
+Copyright 2026 German Cancer Research Center (DKFZ). DKFZ owns the intellectual property rights in the code and the weights of Laminar. The code is released under the Apache License 2.0 (see `LICENSE` and `NOTICE`).
+<!-- licence:end -->
 
 <!-- weights_licence:start -->
 The weights of Laminar v1 are released under CC BY-NC 4.0 on the [Hugging Face Hub](https://huggingface.co/Elihei/laminar-b). Academic and other non-commercial use is permitted, and commercial use is not covered.
 <!-- weights_licence:end -->
 
+<!-- research_use:start -->
+Laminar is intended for research use and not for medical purposes. It is not a medical device, and its outputs are not a basis for diagnosis or treatment decisions.
+<!-- research_use:end -->
+
 Laminar is developed by the Gerstung lab and the Stegle lab at DKFZ.
+
+<!-- correspondence:start -->
+Correspondence: Elyas Heidari, Oliver Stegle and Moritz Gerstung.
+<!-- correspondence:end -->

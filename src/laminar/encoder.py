@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The Laminar encoder E_theta (Section 2.2): the local encoder, the multi-scale hierarchy and the transcript
 readout, which map each transcript of a window to a unit vector.

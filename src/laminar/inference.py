@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Whole-section inference (Appendix C.10): overlapping windows of width W with step W - 2m. Each transcript is owned
 by exactly one window, the one whose interior contains it.

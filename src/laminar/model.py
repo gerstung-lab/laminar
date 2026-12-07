@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The public model class: load released weights and embed a section into a tissue embedding field (Sections 2.1
 and 2.2)."""

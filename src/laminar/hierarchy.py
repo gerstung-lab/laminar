@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The bottom-up multi-scale hierarchy (Laminar encoder, Section 2.2): per quadtree level, PMA_K pools each tile's
 children into K tokens, count and level embeddings are added, and Neighborhood Attention exchanges tokens across

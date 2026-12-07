@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """The top-down transcript readout (Laminar encoder, Section 2.2): c_i = Attn(W_q u_i, H_i^ctx; w_i),
 v_i = W_r u_i + W_o c_i, z_i = v_i / ||v_i||.

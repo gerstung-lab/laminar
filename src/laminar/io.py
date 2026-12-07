@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """Read transcript tables (Appendix C.1) from Xenium, MERSCOPE, CosMx, or any table with x, y and a gene column.
 

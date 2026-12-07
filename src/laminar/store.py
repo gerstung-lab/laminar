@@ -1,4 +1,4 @@
-# Copyright 2026 Elyas Heidari
+# Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """A section's transcripts bucketed on a 192 um grid, so any window is a few contiguous slices (data layout for
 whole-section inference, Appendix C.10; not described in the paper).
