@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2026-12-05
+## [1.0.0] - 2026-12-09
 
 First public release.
 
@@ -20,7 +20,7 @@ First public release.
   returned and are listed in `uns["laminar"]["empty"]`. The bin size of the field is recorded in
   `uns["laminar"]["embed"]["lattice_um"]`.
 - `embed(..., offsets=8)` is the default: the field is the mean over eight placements of the window grid. `offsets=1`
-  is the paper's protocol; 4 and 16 are also allowed.
+  is the protocol of the paper (arXiv:2612.12003); 4 and 16 are also allowed.
 - `embed(..., passes=None)` is the default and embeds every transcript; `passes=1` is the paper's protocol.
 - `embed(..., lattice_um=None)` stores the sums in 8 µm bins for a section and in 4 or 2 µm bins for a small window
   (rule in `laminar.field.default_lattice`).
@@ -32,6 +32,9 @@ First public release.
   embeddings to RGB once for several figures. The map shipped with the weights (`basis="shared"`) gives a regional
   embedding the same color in every section. Tissue plots have no axes, a scale bar and transparent empty bins
   (`axes=`, `scale_bar=`).
+- `Laminar.read` and `laminar.read_transcripts` read 10x Xenium and Atera outputs, MERSCOPE and CosMx tables and
+  plain transcript tables, and print a summary line. `laminar.subset` writes a window or a random fraction of a
+  table to a new file without loading it.
 - `laminar.datasets`: example windows of public sections.
 - `laminar.model.default_device()` selects a CUDA GPU if available, else the CPU.
 - `Field.save` writes a format number. `Field.load` refuses a file written in an older or newer format and names the

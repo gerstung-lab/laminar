@@ -85,7 +85,7 @@ def pancreas() -> Path:
     The window contains 2,385 cells and 287,850 rows with quality value 20 or higher. After removing 14 control
     probes, ``embed`` uses 287,836 transcripts.
 
-    The section was not used in pretraining or validation. Size: 3 MB. Vendor cell types are available from
+    The section was not used in pretraining or validation. Size: 3 MB. Vendor cell groups are available from
     :func:`pancreas_cell_groups`. With ``LAMINAR_TINY=1`` the window is 96 um wide and contains 124 cells and
     10,146 rows with quality value 20 or higher, of which ``embed`` uses 10,145 (1 is a control probe).
 
@@ -103,7 +103,7 @@ def pancreas_large() -> Path:
 
     The window contains 6.23 million transcripts with quality value 20 or higher in 51,672 cells.
 
-    Size: 72 MB. Vendor cell types are available from :func:`pancreas_cell_groups`.
+    Size: 72 MB. Vendor cell groups are available from :func:`pancreas_cell_groups`.
 
     Example:
         >>> from laminar import datasets
@@ -115,7 +115,7 @@ def pancreas_large() -> Path:
 
 
 def pancreas_cell_groups(window: str = "pancreas") -> Path:
-    """Vendor cell types of a pancreas window, as a CSV with columns ``cell_id`` and ``group``.
+    """Vendor cell groups of a pancreas window, as a CSV with columns ``cell_id`` and ``group``.
 
     Args:
         window: ``"pancreas_tiny"``, ``"pancreas"`` or ``"pancreas_large"``. The first two return the small CPU
@@ -185,8 +185,8 @@ def breast_rep1() -> Path:
 
     The window contains 2,391 cells and 505,803 rows with quality value 20 or higher. After removing 420 control
     probes, ``embed`` uses 505,383 transcripts. Cell types are available from :func:`breast_cell_types`. In the
-    cell typing tutorial, replicate 1 is the reference section and replicate 2 (:func:`breast_rep2`) the new
-    section.
+    tutorials on cell type labels and on niches, replicate 1 is the reference section and replicate 2
+    (:func:`breast_rep2`) the new section.
 
     The section was not used in pretraining or validation. Size: 6 MB. With ``LAMINAR_TINY=1`` the window is 150 um
     wide (29,690 rows with quality value 20 or higher, 247 cells).
@@ -205,7 +205,8 @@ def breast_rep2() -> Path:
     replicate 1 (10x Xenium V1, 313 genes).
 
     The window contains 2,341 cells and 494,900 rows with quality value 20 or higher. After removing 269 control
-    probes, ``embed`` uses 494,631 transcripts. Cell types are available from :func:`breast_cell_types`.
+    probes, ``embed`` uses 494,631 transcripts, which belong to 2,340 of the cells. Cell types are available from
+    :func:`breast_cell_types`.
 
     The section was not used in pretraining or validation. Size: 6 MB. With ``LAMINAR_TINY=1`` the window is 150 um
     wide (26,944 rows with quality value 20 or higher, 234 cells).
@@ -264,7 +265,7 @@ def breast_sections() -> dict[str, Path]:
 
 
 def breast_regions() -> Path:
-    """Hand-drawn region of ``breast_rep1`` for tutorial 6, as a GeoJSON file with one polygon.
+    """Hand-drawn region of ``breast_rep1`` for the tutorial on similar regions, as a GeoJSON file with one polygon.
 
     The polygon is an example annotation and is not part of the 10x dataset. With ``LAMINAR_TINY=1`` it is drawn
     inside the small CPU window of the same section.

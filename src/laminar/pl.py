@@ -15,10 +15,10 @@ All plots accept the same ``color`` argument: None colors a unit by its regional
 
 ``basis`` selects one of three ways to map regional embeddings to RGB.
 
-``basis="section"`` is the paper's recipe for a single section: the three leading principal directions of the units
-shown, each stretched from its 5th to its 95th percentile onto [0, 1]. It is the default for one section. The colors
-are specific to that plot, so two sections plotted separately are not comparable. An array (d, 3) replaces the
-principal directions, with the same stretch.
+``basis="section"`` is PCA to RGB for a single section: the three leading principal directions of the units shown,
+each stretched from its 5th to its 95th percentile onto [0, 1]. It is the default for one section. The colors are
+specific to that plot, so two sections plotted separately are not comparable. An array (d, 3) replaces the principal
+directions, with the same stretch.
 
 ``fit_colors`` fits this recipe once, on units of your choice, and returns the map. Passed as ``basis=``, the map
 colors other units, windows and figures by the same rule. ``zoom`` fits one map for all its panels.
@@ -104,7 +104,7 @@ def fit_colors(x: Any, basis: np.ndarray | str = DEFAULT_BASIS) -> dict[str, np.
     """Fit a map from regional embeddings to RGB, to color several plots consistently.
 
     ``x`` contains the units to fit on: an AnnData of queried units or an array (n, d) of regional embeddings.
-    ``basis`` is ``"section"`` (their three leading principal directions, the paper's recipe) or an array (d, 3) of
+    ``basis`` is ``"section"`` (their three leading principal directions) or an array (d, 3) of
     directions. Each direction is stretched from its 5th to its 95th percentile onto [0, 1]. The returned map has
     the same form as the map distributed with the weights (``basis`` (d, 3), ``center`` (3,), ``scale`` (3,)).
     Passed as ``basis=`` to any function in this module, it colors other units, windows and figures by the same
@@ -403,7 +403,7 @@ def field(obj: Any, bins: float | None = None, color: str | None = None, basis: 
     centroid, ``size`` um across (default: 0.9 times the median distance between neighboring units, so cells look
     like cells at any figure size), colored as in ``umap`` and ``sphere``.
 
-    ``basis`` is ``"section"`` (the paper's recipe, the default for one section), ``"shared"`` (the map distributed
+    ``basis`` is ``"section"`` (PCA to RGB, the default for one section), ``"shared"`` (the map distributed
     with the weights, the default for a list of sections, so colors agree between them) or an array of directions;
     see the module docstring. A list gives one panel per section, and ``ax`` is then a list of axes or None.
 

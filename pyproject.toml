@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "laminar-bio"
 version = "1.0.0"
-description = "A tissue embedding field for imaging-based spatial transcriptomics: one vector per transcript."
+description = "Tissue embedding fields for imaging-based spatial transcriptomics: one embedding per measured transcript, read out over any region at query time."
 dynamic = ["readme"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
@@ -17,12 +17,12 @@ keywords = [
     "Xenium",
     "Atera",
     "self-supervised learning",
-    "tissue embedding",
+    "tissue embedding fields",
     "AnnData",
     "scverse",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
@@ -30,6 +30,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Typing :: Typed",
 ]
@@ -55,7 +56,7 @@ plot = ["matplotlib>=3.7", "umap-learn>=0.5,<0.6", "pynndescent>=0.5,<0.7"]
 # refuses this extra on Python 3.10 and 3.11 instead of installing a stack on which the tutorials fail
 tutorials = [
     "laminar-bio[plot]",
-    "matplotlib>=3.10",    # the color map "berlin" of tutorial 5
+    "matplotlib>=3.10",    # the version the tutorials were run with
     "scanpy>=1.12",
     "squidpy>=1.8.4",
     "scikit-learn>=1.3",
@@ -90,6 +91,7 @@ laminar = "laminar.cli:main"
 [project.urls]
 Homepage = "https://github.com/gerstung-lab/laminar"
 Documentation = "https://elihei2.github.io/laminar/docs"
+Paper = "https://arxiv.org/abs/2612.12003"
 Source = "https://github.com/gerstung-lab/laminar"
 Issues = "https://github.com/gerstung-lab/laminar/issues"
 Changelog = "https://elihei2.github.io/laminar/docs/release_notes.html"

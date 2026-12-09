@@ -133,8 +133,8 @@ class Laminar:
         as in the paper; float32 on a CPU) or ``"float32"``.
 
         With ``passes=None`` every transcript gets a vector: a window with more than 400,000 transcripts is encoded
-        in as many passes as needed. ``passes=1`` encodes a section as the paper does (Appendix C.10 of the
-        paper): one pass per window, over a random subset of 400,000 transcripts where a window holds more.
+        in as many passes as needed. ``passes=1`` encodes a section as the paper does (Appendix C.10 of
+        arXiv:2612.12003): one pass per window, over a random subset of 400,000 transcripts where a window holds more.
 
         ``offsets`` (1, 4, 8 or 16) averages the field over that many placements of the window grid and multiplies
         the run time by the same factor. Four placements are offset in steps of 32 um along x and y, and eight (the

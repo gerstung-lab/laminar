@@ -6,19 +6,29 @@
 **Querying biology at any scale with tissue embedding fields**
 
 <!-- badges:start -->
+[![arXiv](https://img.shields.io/badge/arXiv-2612.12003-b31b1b.svg)](https://arxiv.org/abs/2612.12003)
+[![PyPI](https://img.shields.io/pypi/v/laminar-bio.svg)](https://pypi.org/project/laminar-bio/)
+[![CI](https://github.com/gerstung-lab/laminar/actions/workflows/tests.yml/badge.svg)](https://github.com/gerstung-lab/laminar/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-2a78d6.svg)](https://elihei2.github.io/laminar/docs/installation.html)
 [![License](https://img.shields.io/badge/license-Apache--2.0-2a78d6.svg)](https://github.com/gerstung-lab/laminar/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-online-2a78d6.svg)](https://elihei2.github.io/laminar/docs)
 [![Project page](https://img.shields.io/badge/project%20page-online-2a78d6.svg)](https://elihei2.github.io/laminar)
 [![Model](https://img.shields.io/badge/Hugging%20Face-model-ffb000.svg)](https://huggingface.co/Elihei/laminar-b)
 [![Demo](https://img.shields.io/badge/Hugging%20Face-demo-ffb000.svg)](https://elihei-laminar.hf.space)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gerstung-lab/laminar/blob/main/tutorials/01_first_field.ipynb)
 <!-- badges:end -->
 
-Laminar computes tissue embedding fields, a representation that assigns contextual embeddings on a shared unit
-hypersphere to every measured transcript. A region of any size or shape can then be represented by summing and
-normalizing the embeddings of the transcripts it contains, without re-encoding the tissue. The spatial unit of analysis
-is therefore chosen at query time. Laminar is pretrained on public data only: 632 imaging-based spatial transcriptomics
-(iST) sections with 22.2 billion transcripts.
+Laminar computes *tissue embedding fields*, a representation that assigns contextual embeddings on a shared unit
+hypersphere to every measured transcript. Each transcript embedding depends on the transcript's gene and on the
+surrounding tissue. A region of any size or shape can then be represented by summing and normalizing the embeddings of
+the transcripts it contains, without re-encoding the tissue. The spatial unit of analysis is therefore chosen at query
+time.
+
+The Laminar encoder is a local-to-global encoder whose interaction cost grows linearly with transcript count. It is
+pretrained on public data only: 22.2 billion transcripts from 632 imaging-based spatial transcriptomics (iST) sections
+(96.8 million cells). Evaluated frozen alongside 14 other methods on seven transfer tasks, from individual cells to
+multicellular niches and tissue cores, Laminar has the best mean rank and is the only method in the top three on all
+seven ([arXiv:2612.12003](https://arxiv.org/abs/2612.12003)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp">
@@ -68,8 +78,10 @@ cells = field.query(by="cell_id")                  # every cell, from the same f
 laminar.pl.cells(field)                            # cells, colored by regional embedding
 ```
 
-The last line plots every cell in the example window. `laminar.pl.zoom` plots the same field from the whole window down
-to single transcripts. The figure shows these panels under the section that the window was cut from:
+The last line plots every cell in the example window. With per-transcript vectors,
+`model.embed(..., vectors="pancreas_vectors.npy")`, `laminar.pl.zoom` plots the same field from the whole window down
+to single transcripts, each colored by its own embedding. The figure shows these panels under the section that the
+window was cut from:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ladder-dark.png">
@@ -78,11 +90,10 @@ to single transcripts. The figure shows these panels under the section that the 
 
 <sub>The section is plotted in 16 µm bins, and its box marks the example window. Each panel below zooms into the box
 drawn in the previous one. Cells are colored by their regional embedding and transcripts by their own embedding. All
-panels share the color map of the section. The [quick start](https://elihei2.github.io/laminar/docs/tutorials/01_quick_start.html) plots the window with a color map fitted on the window alone.</sub>
+panels share the color map of the section. The [first tutorial](https://elihei2.github.io/laminar/docs/tutorials/01_first_field.html) plots the window with a color map fitted on the window alone.</sub>
 
 `field.query` computes the regional embedding of a cell, a polygon, a disc or a bin from stored sums of transcript
-embeddings, without re-encoding the tissue. For this window the sums are stored in 4 µm bins (`field.lattice_um`). Each
-transcript embedding depends on the transcript's gene and on the surrounding tissue.
+embeddings, without re-encoding the tissue. For this window the sums are stored in 4 µm bins (`field.lattice_um`).
 
 The first call downloads the model weights (380 MB) and the example window (3 MB) from the Hugging Face Hub and caches
 them in `~/.cache/laminar`. `laminar.datasets.pancreas()` is a 448 µm window of a public human pancreatic cancer
@@ -91,22 +102,35 @@ section and contains 287,836 transcripts. With the default eight placements of t
 `model.embed(..., offsets=1)`, which encodes one placement and takes 3 to 5 minutes on a laptop CPU.
 To embed your own transcript table, pass its path: `field = model.embed("transcripts.parquet")`.
 
+From the command line:
+
+```bash
+laminar embed transcripts.parquet --out laminar_out
+```
+
+The command writes `laminar_out/field.npz` (load it with `laminar.Field.load`), `bins.h5ad` with 16 µm bins (size set
+by `--bins`), `cells.h5ad` if the table contains cell ids, and `vectors.npy` if `--vectors` is set.
+
 ## Tutorials
 
 Each tutorial answers one question and includes the outputs of a complete run.
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/01_quick_start.html"><img src="assets/tutorials/01_quick_start.jpg" alt="Quick start"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/01_quick_start.html">Quick start</a></b><br>How do I embed a section and look at it?</td>
-<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/02_querying_a_field.html"><img src="assets/tutorials/02_querying_a_field.jpg" alt="Querying a field"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/02_querying_a_field.html">Querying a field</a></b><br>How do I query cells, bins, discs and polygons from one field?</td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/01_first_field.html"><img src="assets/tutorials/01_first_field.jpg" alt="Your first tissue embedding field"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/01_first_field.html">Your first tissue embedding field</a></b><br>What does a section look like when every transcript carries an embedding of its surroundings?</td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/02_transcripts_to_cells.html"><img src="assets/tutorials/02_transcripts_to_cells.jpg" alt="From transcripts to cells"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/02_transcripts_to_cells.html">From transcripts to cells</a></b><br>Which cell populations does a window contain, and what does the tissue around a cell add?</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/03_cell_typing.html"><img src="assets/tutorials/03_cell_typing.jpg" alt="Cell typing"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/03_cell_typing.html">Cell typing</a></b><br>How do I annotate cell types in one section and transfer them to the next?</td>
-<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/04_niche_typing.html"><img src="assets/tutorials/04_niche_typing.jpg" alt="Niche typing"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/04_niche_typing.html">Niche typing</a></b><br>How do I annotate niches in one section and transfer them to the next?</td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/03_spatial_scales.html"><img src="assets/tutorials/03_spatial_scales.jpg" alt="Reading tissue at different spatial scales"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/03_spatial_scales.html">Reading tissue at different spatial scales</a></b><br>How do cells, bins, discs and drawn regions of one field relate?</td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/04_similar_regions.html"><img src="assets/tutorials/04_similar_regions.jpg" alt="Finding regions with similar molecular context"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/04_similar_regions.html">Finding regions with similar molecular context</a></b><br>Where else does tissue like this region occur?</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/05_niches_across_samples.html"><img src="assets/tutorials/05_niches_across_samples.jpg" alt="Niches across samples"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/05_niches_across_samples.html">Niches across samples</a></b><br>Which niches recur across many sections, without labels?</td>
-<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/06_find_similar_tissue.html"><img src="assets/tutorials/06_find_similar_tissue.jpg" alt="Similar tissue"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/06_find_similar_tissue.html">Similar tissue</a></b><br>Where else does tissue like this region occur?</td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/05_comparing_sections.html"><img src="assets/tutorials/05_comparing_sections.jpg" alt="Comparing tissue sections"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/05_comparing_sections.html">Comparing tissue sections</a></b><br>Which niches recur across sections, and which belong to one tumor?</td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/06_cell_types.html"><img src="assets/tutorials/06_cell_types.jpg" alt="Transferring cell type labels"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/06_cell_types.html">Transferring cell type labels</a></b><br>Can labels from part of one section be carried to the rest and to the next section?</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/07_niche_types.html"><img src="assets/tutorials/07_niche_types.jpg" alt="Classifying multicellular niches"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/07_niche_types.html">Classifying multicellular niches</a></b><br>Does the embedding of a cell carry what surrounds it?</td>
+<td width="50%" valign="top"></td>
 </tr>
 </table>
 
@@ -125,22 +149,14 @@ We evaluate one frozen Laminar encoder across seven transfer tasks, from individ
 
 ## Documentation
 
-The documentation is at [https://elihei2.github.io/laminar/docs](https://elihei2.github.io/laminar/docs): the
-[installation page](https://elihei2.github.io/laminar/docs/installation.html), six
-[tutorials](https://elihei2.github.io/laminar/docs/tutorials/index.html), the [user
-guide](https://elihei2.github.io/laminar/docs/user_guide/index.html) with an
+The [documentation](https://elihei2.github.io/laminar/docs) has the
+[installation page](https://elihei2.github.io/laminar/docs/installation.html), the seven
+[tutorials](https://elihei2.github.io/laminar/docs/tutorials/index.html), the
+[guide](https://elihei2.github.io/laminar/docs/user_guide/index.html) with an
 [FAQ](https://elihei2.github.io/laminar/docs/user_guide/faq.html), the
 [benchmarks](https://elihei2.github.io/laminar/docs/benchmarks.html) and the
-[API](https://elihei2.github.io/laminar/docs/api/index.html).
-
-## Command line
-
-```bash
-laminar embed transcripts.parquet --out laminar_out
-```
-
-The command writes `laminar_out/field.npz` (load it with `laminar.Field.load`), `bins.h5ad` with 16 µm bins (size set by `--bins`),
-`cells.h5ad` if the table contains cell IDs, and `vectors.npy` if `--vectors` is set.
+[API](https://elihei2.github.io/laminar/docs/api/index.html). The preprint, [arXiv:2612.12003](https://arxiv.org/abs/2612.12003),
+describes the method, the tasks and the ablations.
 
 ## Getting help
 
@@ -148,7 +164,23 @@ Please report bugs and ask questions on the [issue tracker](https://github.com/g
 
 ## Citation
 
-If you use Laminar, please cite the software as given in `CITATION.cff`.
+<!-- citation:start -->
+If you use Laminar, please cite the preprint:
+
+> Heidari, E., Tinati, M., Jin, D., Balazadeh-Meresht, V., Calafato, D., Stegle, O. and Gerstung, M. Laminar: Querying Biology at Any Scale with Tissue Embedding Fields. [arXiv:2612.12003](https://arxiv.org/abs/2612.12003) (2026).
+
+```bibtex
+@misc{heidari2026laminar,
+  title         = {Laminar: Querying Biology at Any Scale with Tissue Embedding Fields},
+  author        = {Heidari, Elyas and Tinati, Mohammad and Jin, Darui and Balazadeh-Meresht, Vahid and Calafato, Domenico and Stegle, Oliver and Gerstung, Moritz},
+  year          = {2026},
+  eprint        = {2612.12003},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.12003}
+}
+```
+<!-- citation:end -->
 
 ## License
 

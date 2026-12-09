@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Laminar, please cite it as below."
+message: "If you use Laminar, please cite the preprint."
 title: "Laminar"
 type: software
 authors:
@@ -18,8 +18,30 @@ url: "https://elihei2.github.io/laminar/docs"
 repository-artifact: "https://pypi.org/project/laminar-bio/"
 license: Apache-2.0
 version: 1.0.0
-date-released: "2026-12-05"
+date-released: "2026-12-09"
 keywords:
   - spatial transcriptomics
-  - tissue embedding
+  - tissue embedding fields
   - self-supervised learning
+preferred-citation:
+  type: article
+  title: "Laminar: Querying Biology at Any Scale with Tissue Embedding Fields"
+  authors:
+    - family-names: "Heidari"
+      given-names: "Elyas"
+    - family-names: "Tinati"
+      given-names: "Mohammad"
+    - family-names: "Jin"
+      given-names: "Darui"
+    - family-names: "Balazadeh-Meresht"
+      given-names: "Vahid"
+    - family-names: "Calafato"
+      given-names: "Domenico"
+    - family-names: "Stegle"
+      given-names: "Oliver"
+    - family-names: "Gerstung"
+      given-names: "Moritz"
+  journal: "arXiv"
+  year: 2026
+  doi: "10.48550/arXiv.2612.12003"
+  url: "https://arxiv.org/abs/2612.12003"
