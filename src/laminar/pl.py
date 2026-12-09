@@ -39,6 +39,7 @@ bar, for figures with one key for several panels.
 """
 from __future__ import annotations
 
+import inspect
 import warnings
 from collections.abc import Mapping
 from typing import Any
@@ -887,6 +888,8 @@ def _umap(x: np.ndarray, sphere: bool, seed: int, n_neighbors: int) -> np.ndarra
     except ImportError as exc:
         raise ImportError(f"laminar.pl.umap and laminar.pl.sphere need umap-learn: {UMAP_HINT}") from exc
     kw = {"output_metric": "haversine"} if sphere else {}
+    if "n_jobs" in inspect.signature(umap.UMAP.__init__).parameters:
+        kw["n_jobs"] = 1      # a seeded UMAP runs on one thread; saying so avoids umap-learn's warning about threads
     return umap.UMAP(metric="cosine", n_neighbors=n_neighbors, random_state=seed, **kw).fit_transform(x)
 
 

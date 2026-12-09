@@ -10,7 +10,7 @@ from __future__ import annotations
 import importlib
 from typing import TYPE_CHECKING, Any
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["Field", "Laminar", "datasets", "pl", "read_transcripts", "subset", "__version__"]
 
 _WHERE = {"Field": ("field", "Field"), "Laminar": ("model", "Laminar"), "read_transcripts": ("io", "read_transcripts"),

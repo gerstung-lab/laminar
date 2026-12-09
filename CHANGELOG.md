@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-09
+
+### Changed
+
+- `laminar.pl.umap` and `laminar.pl.sphere` no longer cause a warning of umap-learn about the number of threads. The
+  UMAP is seeded and runs on one thread, as before, and its result is unchanged.
+- The README shows the cervical carcinoma section at five magnifications. The first tutorial plots its window beside a
+  UMAP of the window's cells under one color rule.
+- The source archive no longer contains `tutorials/README.md`.
+
 ## [1.0.0] - 2026-12-09
 
 First public release.
@@ -41,4 +51,5 @@ First public release.
   laminar version that wrote it.
 - Command line: `laminar embed` and `laminar --version`.
 
+[1.0.1]: https://github.com/gerstung-lab/laminar/releases/tag/v1.0.1
 [1.0.0]: https://github.com/gerstung-lab/laminar/releases/tag/v1.0.0

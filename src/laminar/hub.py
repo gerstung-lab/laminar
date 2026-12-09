@@ -1,6 +1,6 @@
 # Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
-"""Locate, download and read model folders with released weights (distribution only; not described in the paper).
+"""Locate, download and read model folders with released weights.
 
 A model folder contains ``config.json`` (encoder architecture and inference windows), ``vocab.json``,
 ``model.safetensors`` (encoder weights) and optionally ``color_basis.npz`` (the color map used in figures). A model

@@ -1,7 +1,7 @@
 # Copyright 2026 German Cancer Research Center (DKFZ)
 # SPDX-License-Identifier: Apache-2.0
 """A section's transcripts bucketed on a 192 um grid, so any window is a few contiguous slices (data layout for
-whole-section inference, Appendix C.10; not described in the paper).
+whole-section inference, Appendix C.10).
 
 Rows are sorted by grid cell (x-major, then y) with a stable sort, so rows within a grid cell keep their input
 order. Every window is read from this layout, which is stored on disk as a folder of ``.npy`` arrays.

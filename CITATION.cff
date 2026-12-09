@@ -17,7 +17,7 @@ repository-code: "https://github.com/gerstung-lab/laminar"
 url: "https://elihei2.github.io/laminar/docs"
 repository-artifact: "https://pypi.org/project/laminar-bio/"
 license: Apache-2.0
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-09"
 keywords:
   - spatial transcriptomics

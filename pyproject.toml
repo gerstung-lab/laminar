@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "laminar-bio"
-version = "1.0.0"
+version = "1.0.1"
 description = "Tissue embedding fields for imaging-based spatial transcriptomics: one embedding per measured transcript, read out over any region at query time."
 dynamic = ["readme"]
 license = "Apache-2.0"
@@ -127,7 +127,7 @@ core-metadata-version = "2.4"
 [tool.hatch.build.targets.sdist]
 core-metadata-version = "2.4"
 # the package, its tests and its notices; the sources of the documentation are not distributed
-include = ["src/laminar", "tests", "README.md", "CHANGELOG.md", "CITATION.cff", "LICENSE", "NOTICE", "THIRD_PARTY.md", "pyproject.toml"]
+include = ["/src/laminar", "/tests", "/README.md", "/CHANGELOG.md", "/CITATION.cff", "/LICENSE", "/NOTICE", "/THIRD_PARTY.md", "/pyproject.toml"]
 
 [tool.ruff]
 line-length = 120
