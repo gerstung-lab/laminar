@@ -70,7 +70,7 @@ import laminar
 from laminar import Laminar
 
 model = Laminar.from_pretrained("Elihei/laminar-b")
-field = model.embed(laminar.datasets.pancreas())   # one vector per transcript
+field = model.embed(laminar.datasets.pancreas())   # one vector per transcript; on a CPU add offsets=1
 cells = field.query(by="cell_id")                  # every cell, from the same field
 laminar.pl.cells(field)                            # cells, colored by regional embedding
 ```
@@ -84,8 +84,8 @@ One field is read at every scale. The figure shows the cervical carcinoma sectio
 tissue down to single transcripts:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ladder-dark.png">
-  <img src="assets/ladder-light.png" alt="The tissue embedding field of a cervical carcinoma section at five magnifications, from the whole section down to single transcripts">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ladder-dark.webp">
+  <img src="assets/ladder-light.jpg" alt="The tissue embedding field of a cervical carcinoma section at five magnifications, from the whole section down to single transcripts">
 </picture>
 
 <sub>The tissue embedding field of the cervical carcinoma section at five magnifications, as the
