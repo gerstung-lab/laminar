@@ -7,13 +7,14 @@
 
 <!-- badges:start -->
 [![arXiv](https://img.shields.io/badge/arXiv-2612.12003-b31b1b.svg)](https://arxiv.org/abs/2612.12003)
-[![PyPI](https://img.shields.io/pypi/v/laminar-bio.svg)](https://pypi.org/project/laminar-bio/)
+[![PyPI](https://img.shields.io/pypi/v/laminar-bio.svg?label=PyPI&color=2a78d6)](https://pypi.org/project/laminar-bio/)
 [![CI](https://github.com/gerstung-lab/laminar/actions/workflows/tests.yml/badge.svg)](https://github.com/gerstung-lab/laminar/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-2a78d6.svg)](https://elihei2.github.io/laminar/docs/installation.html)
 [![License](https://img.shields.io/badge/license-Apache--2.0-2a78d6.svg)](https://github.com/gerstung-lab/laminar/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-online-2a78d6.svg)](https://elihei2.github.io/laminar/docs)
 [![Project page](https://img.shields.io/badge/project%20page-online-2a78d6.svg)](https://elihei2.github.io/laminar)
 [![Model](https://img.shields.io/badge/Hugging%20Face-model-ffb000.svg)](https://huggingface.co/Elihei/laminar-b)
+[![Model downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FElihei%2Flaminar-b&query=%24.downloads&label=model%20downloads&color=ffb000)](https://huggingface.co/Elihei/laminar-b)
 [![Demo](https://img.shields.io/badge/Hugging%20Face-demo-ffb000.svg)](https://elihei-laminar.hf.space)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gerstung-lab/laminar/blob/main/tutorials/01_first_field.ipynb)
 <!-- badges:end -->
