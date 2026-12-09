@@ -148,6 +148,9 @@ We evaluate one frozen Laminar encoder across seven transfer tasks, from individ
 <sub>Rank of each method on each task, from cell to tissue scale. The [benchmarks page](https://elihei2.github.io/laminar/docs/benchmarks.html) has the tasks, the methods and the full table.</sub>
 <!-- benchmarks:end -->
 
+The fold-level scores of the public cohorts and the code that rebuilds this table from them are in
+[laminar-benchmark](https://github.com/gerstung-lab/laminar-benchmark).
+
 ## Documentation
 
 The [documentation](https://elihei2.github.io/laminar/docs) has the
