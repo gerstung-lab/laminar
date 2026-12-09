@@ -81,17 +81,21 @@ laminar.pl.cells(field)                            # cells, colored by regional 
 
 The last line plots every cell in the example window. With per-transcript vectors,
 `model.embed(..., vectors="pancreas_vectors.npy")`, `laminar.pl.zoom` plots the same field from the whole window down
-to single transcripts, each colored by its own embedding. The figure shows these panels under the section that the
-window was cut from:
+to single transcripts, each colored by its own embedding; the
+[first tutorial](https://elihei2.github.io/laminar/docs/tutorials/01_first_field.html) does this step by step.
+
+One field is read at every scale. The figure shows the cervical carcinoma section of the first figure from the whole
+tissue down to single transcripts:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ladder-dark.png">
-  <img src="assets/ladder-light.png" alt="The section with a box around the example window, and the window at four magnifications, from all of its cells down to single transcripts">
+  <img src="assets/ladder-light.png" alt="The tissue embedding field of a cervical carcinoma section at five magnifications, from the whole section down to single transcripts">
 </picture>
 
-<sub>The section is plotted in 16 µm bins, and its box marks the example window. Each panel below zooms into the box
-drawn in the previous one. Cells are colored by their regional embedding and transcripts by their own embedding. All
-panels share the color map of the section. The [first tutorial](https://elihei2.github.io/laminar/docs/tutorials/01_first_field.html) plots the window with a color map fitted on the window alone.</sub>
+<sub>The tissue embedding field of the cervical carcinoma section at five magnifications, as the
+[project page](https://elihei2.github.io/laminar) draws it in the browser. Each panel is the box drawn in the panel
+before it. Bins and cells are colored by their regional embedding under one color map, and transcripts by their own
+embedding under a color map of their own.</sub>
 
 `field.query` computes the regional embedding of a cell, a polygon, a disc or a bin from stored sums of transcript
 embeddings, without re-encoding the tissue. For this window the sums are stored in 4 µm bins (`field.lattice_um`).
