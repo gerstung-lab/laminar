@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Tutorial "Tumor domains annotated on histology": the hand-drawn domains of a breast cancer section, read against the
+  regional embeddings of its cells, the histology image of the section, marker transcripts and the deposited clusters
+  of seven published methods.
+
+### Changed
+
+- Tutorial "From transcripts to cells" reads the clusters against the leading hormone gene of every endocrine cell and
+  against Leiden clusters of counts. Of the two groups of endocrine cells published with the data, one consists of PP
+  cells.
+
 ## [1.0.1] - 2026-12-09
 
 ### Changed

@@ -131,7 +131,7 @@ Each tutorial answers one question and includes the outputs of a complete run.
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/07_niche_types.html"><img src="assets/tutorials/07_niche_types.jpg" alt="Classifying multicellular niches"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/07_niche_types.html">Classifying multicellular niches</a></b><br>Does the embedding of a cell carry what surrounds it?</td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top"><a href="https://elihei2.github.io/laminar/docs/tutorials/08_tumor_domains.html"><img src="assets/tutorials/08_tumor_domains.jpg" alt="Tumor domains annotated on histology"></a><br><b><a href="https://elihei2.github.io/laminar/docs/tutorials/08_tumor_domains.html">Tumor domains annotated on histology</a></b><br>How far do domains drawn by hand on a histology image agree with what the transcripts show?</td>
 </tr>
 </table>
 
