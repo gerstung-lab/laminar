@@ -112,6 +112,25 @@ laminar embed transcripts.parquet --out laminar_out
 The command writes `laminar_out/field.npz` (load it with `laminar.Field.load`), `bins.h5ad` with 16 µm bins (size set
 by `--bins`), `cells.h5ad` if the table contains cell ids, and `vectors.npy` if `--vectors` is set.
 
+## Public sections
+
+Tissue embedding fields of six public whole-transcriptome sections (10x Genomics Atera), drawn cell by cell. Each
+section is encoded from a uniform sample of 0.5 to 2 percent of its transcripts, 12 to 22 million transcripts per
+section. Each cell is colored by its regional embedding under a color map fitted to the cells of its section, so colors
+are comparable within a section only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/atera-dark.webp">
+  <img src="assets/atera-light.jpg" alt="Tissue embedding fields of six whole-transcriptome sections, drawn cell by cell: colorectal cancer, brain, fresh frozen breast cancer, kidney, FFPE breast cancer and cervical cancer">
+</picture>
+
+<sub>Top: colorectal cancer, brain (hippocampus) and breast cancer (fresh frozen). Bottom: kidney, breast cancer (FFPE)
+and cervical cancer. The FFPE breast section is the one Atera section in the pretraining corpus, and the cervical
+section was held out from it; the other four were not used in pretraining. The
+[documentation](https://elihei2.github.io/laminar/docs) opens each section on a 3&nbsp;mm window beside the vendor's
+cell types or the H&E image, and the [demo](https://elihei-laminar.hf.space) has a 448&nbsp;µm window of five of
+them.</sub>
+
 ## Tutorials
 
 Each tutorial answers one question and includes the outputs of a complete run.
@@ -151,7 +170,7 @@ We evaluate one frozen Laminar encoder across seven transfer tasks, from individ
 ## Documentation
 
 The [documentation](https://elihei2.github.io/laminar/docs) has the
-[installation page](https://elihei2.github.io/laminar/docs/installation.html), the seven
+[installation page](https://elihei2.github.io/laminar/docs/installation.html), the eight
 [tutorials](https://elihei2.github.io/laminar/docs/tutorials/index.html), the
 [guide](https://elihei2.github.io/laminar/docs/user_guide/index.html) with an
 [FAQ](https://elihei2.github.io/laminar/docs/user_guide/faq.html), the
